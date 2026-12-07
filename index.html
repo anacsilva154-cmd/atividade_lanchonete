@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lanchonete</title>
+    <link rel="stylesheet" href="_css/style.css">
+</head>
+<body>
+    <h1>Lanches Da Ana 🍔</h1>
+    <script>
+        
+        function pulaLinha(){
+            document.write("<br> <br>");
+        }
+
+        function mostra (texto) {
+            document.write(texto);
+            pulaLinha(); 
+        }
+
+        function calculaSubtotal (quantidade , preco) {
+            return quantidade * preco; 
+        }
+
+        function aplicaDesconto (valor, percentual) {
+            return valor - (valor * percentual / 100);
+        }
+
+        function calculaTroco (valorPago, valorTotal) {
+            return valorPago - valorTotal;
+        }
+
+        let precoCoxinha = 7; 
+
+        let precoSuco = 6; 
+
+        let precoPao = 3.5; 
+
+        let nomeCliente = prompt ("Qual o seu nome?");
+
+        let qtdCoxinha = prompt (nomeCliente + ", Quantas coxinhas você quer?" );
+
+        let qtdSuco = prompt (nomeCliente + ", Quantos sucos você quer?" );
+
+        let qtdPao = prompt (nomeCliente + ", Quantos pães de queijo você quer?" );
+
+        let subtotalCoxinha = calculaSubtotal (qtdCoxinha, precoCoxinha);
+
+        let subtotalSuco = calculaSubtotal (qtdSuco, precoSuco);
+
+        let subtotalPao = calculaSubtotal (qtdPao, precoPao);
+
+        let total = subtotalCoxinha + subtotalSuco + subtotalPao;
+
+        let totalComDesconto = aplicaDesconto (total, 20);
+
+        let valorPago = prompt (nomeCliente + ", o total com desconto é R$ " + totalComDesconto + ". Quanto você vai pagar?");
+
+        let troco = calculaTroco (valorPago, totalComDesconto); 
+
+        mostra("Pedido de " + nomeCliente);
+        pulaLinha();
+        mostra("Coxinha: R$ " + subtotalCoxinha);
+        pulaLinha();
+        mostra("Suco: R$ " + subtotalSuco); 
+        pulaLinha();
+        mostra("Pao: R$ " + subtotalPao);
+        pulaLinha();
+        mostra("Total do pedido: R$ " + total); 
+        pulaLinha();
+        mostra("Total com 20% de desconto: R$ " + totalComDesconto);
+        pulaLinha();
+        mostra("Valor pago: R$ " + valorPago);
+        pulaLinha();
+        mostra("Troco: R$ " + troco);
+
+
+
+    </script>
+</body>
+</html>
